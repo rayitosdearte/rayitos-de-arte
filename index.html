@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rayitos de Arte</title>
+<meta name="claude:search" content="Sitio web de una sola página para un proyecto de talleres y cumpleaños artísticos para adolescentes e infancias en Córdoba. Muestra las experiencias teens, los cumples infantiles, los talleres, quiénes están detrás, cómo se contrata, preguntas frecuentes, los paquetes y un formulario que arma el mensaje de consulta. Estética de collage artesanal con fieltro rasgado, papel con grano y palabras recortadas en colores cálidos y luminosos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#fbf3e4;--lienzo:#f3efe6;--ink:#3e2c33;--ciruela:#634a52;
+--ocre:#f0b13e;--terra:#d4683a;--rosa:#f4a993;--durazno:#fdc28a;--salvia:#c4d2a4;--oliva:#8b8a52;
+--serif:"Fraunces",Georgia,serif;--hand:"Patrick Hand","Comic Sans MS",cursive;--script:"Caveat",cursive}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--hand);overflow-x:clip;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.05;margin:0 0 .4em;color:var(--ink)}
+h2{font-size:clamp(32px,5vw,48px)}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;position:relative}
+.script{font-family:var(--script);font-size:1.5em;line-height:1;color:var(--terra)}
+
+/* nav */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:2px dashed color-mix(in srgb,var(--ciruela) 25%,transparent)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:22px}
+.logo svg{width:38px;height:38px}
+nav{display:flex;gap:4px 18px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:17px;padding:8px 2px}
+nav a:hover{color:var(--terra)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border:0;border-radius:4px 10px 6px 12px;background:var(--terra);color:#fff;font:20px var(--hand);text-decoration:none;cursor:pointer;box-shadow:3px 4px 0 var(--ciruela);transition:transform .15s}
+.btn:hover{transform:translate(-1px,-2px) rotate(-1deg)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+.btn.alt{background:#fff;color:var(--ink)}
+@media(max-width:760px){nav{display:none}.logo{font-size:19px}header .btn{margin-left:auto;font-size:17px;min-height:44px;padding:8px 14px}}
+
+/* hero */
+.hero{padding:0;overflow:hidden;background:var(--bg)}
+.hero .art{width:100%;height:auto;display:block}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding:48px 20px 64px}
+.cut{display:flex;flex-wrap:wrap;gap:8px 8px;align-items:baseline;margin:0 0 22px}
+.cut span{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.6vw,52px);line-height:1;padding:.08em .22em .14em;background:#fffaf1;box-shadow:2px 3px 0 rgba(99,74,82,.18);transform:rotate(var(--r,0deg))}
+.cut .i{font-style:italic;font-weight:500}
+.cut .big{font-size:clamp(46px,7.5vw,84px);color:var(--terra);background:#fde4d9}
+.cut .d{background:var(--ciruela);color:#fff8ef}
+.cut .s{background:var(--salvia)}
+.hero p{font-size:20px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.felt{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
+.felt svg{width:100%;height:100%;display:block;overflow:visible}
+@media(max-width:820px){.hero .grid{grid-template-columns:minmax(0,1fr);padding-top:28px}.felt{max-width:420px;order:-1}}
+
+/* torn divider */
+.tear{display:block;width:100%;height:38px}
+
+/* teens */
+.teens{background:var(--lienzo)}
+.teens .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:36px}
+@media(max-width:820px){.teens .head{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font-family:var(--script);font-size:26px;color:var(--ciruela);transform:rotate(-3deg);margin-bottom:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px}
+.card{background:#fffaf2;padding:18px 18px 22px;box-shadow:3px 5px 0 rgba(99,74,82,.14);transform:rotate(var(--r,0deg));position:relative}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:24px;margin-left:-43px;background:color-mix(in srgb,var(--durazno) 75%,transparent);transform:rotate(-4deg)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;border-radius:2px}
+.card h3{font-size:22px}
+.card p{font-size:16px;margin:0}
+.quote{margin:44px auto 0;text-align:center;font-family:var(--script);font-size:clamp(30px,4.5vw,46px);color:var(--ciruela);line-height:1.1;max-width:22ch}
+.quote b{color:var(--terra);font-weight:700}
+
+/* kids */
+.kids .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:820px){.kids .grid{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:18px 0 0;list-style:none}
+.chips li{padding:6px 14px;background:var(--c,#fff);border-radius:3px 9px 4px 10px;font-size:17px;transform:rotate(var(--r,0deg))}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:#fffaf2;padding:16px;box-shadow:3px 5px 0 rgba(99,74,82,.14);transform:rotate(1.2deg)}
+.mosaic svg{width:100%;height:auto;display:block}
+.mosaic p{grid-column:1/-1;text-align:center;letter-spacing:.06em;margin:4px 0;max-width:none;font-size:18px}
+
+/* talleres */
+.talleres{background:var(--salvia)}
+.talleres .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
+@media(max-width:820px){.talleres .grid{grid-template-columns:minmax(0,1fr)}}
+.moments{display:grid;gap:14px}
+.moment{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;background:#fbf7ec;padding:14px 18px;box-shadow:3px 4px 0 rgba(62,44,51,.15)}
+.moment svg{width:64px;height:64px}
+.moment h3{font-size:20px;margin:0 0 2px}
+.moment p{margin:0;font-size:16px}
+
+/* proceso */
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:18px;counter-reset:s}
+.steps li{position:relative;padding:58px 16px 18px;background:#fffaf2;box-shadow:3px 4px 0 rgba(99,74,82,.13);counter-increment:s;transform:rotate(var(--r,0deg))}
+.steps li::before{content:counter(s);position:absolute;top:10px;left:14px;width:38px;height:38px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:700 20px var(--serif);color:var(--ink)}
+.steps b{display:block;font-family:var(--serif);font-size:19px;line-height:1.15;margin-bottom:6px}
+.steps span{font-size:16px}
+.voice{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;background:var(--ciruela);color:#fff8ef;padding:26px 28px;border-radius:4px 14px 6px 12px}
+.voice p{margin:0;font-family:var(--script);font-size:clamp(28px,4vw,38px);line-height:1.1;max-width:28ch}
+
+/* paquetes */
+.paquetes{background:var(--lienzo)}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:30px}
+.pack{background:#fffaf2;padding:24px;box-shadow:3px 5px 0 rgba(99,74,82,.14);border-top:14px solid var(--c)}
+.pack h3{font-size:30px;margin-bottom:4px}
+.pack .dur{font-family:var(--script);font-size:26px;color:var(--terra);margin-bottom:12px}
+.pack ul{margin:0;padding:0;list-style:none}
+.pack li{padding:7px 0 7px 28px;border-bottom:1.5px dashed rgba(99,74,82,.2);position:relative;font-size:17px}
+.pack li::before{content:"";position:absolute;left:2px;top:14px;width:14px;height:8px;border-left:3px solid var(--terra);border-bottom:3px solid var(--terra);transform:rotate(-45deg)}
+.pack li.opt{color:var(--ciruela)}
+.pack li.opt::before{border:0;width:12px;height:3px;background:var(--oliva);transform:none;top:18px}
+.extras{margin-top:26px;font-size:17px}
+.note{font-size:15px;color:var(--ciruela);margin-top:10px}
+
+/* instituciones */
+.insti{background:var(--durazno)}
+.insti .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){.insti .grid{grid-template-columns:minmax(0,1fr)}}
+.insti ul{margin:0;padding-left:20px;font-size:18px}
+
+/* contacto */
+.contacto .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+@media(max-width:820px){.contacto .grid{grid-template-columns:minmax(0,1fr)}}
+form{background:#fffaf2;padding:24px;box-shadow:4px 6px 0 rgba(99,74,82,.14);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px}
+form .full{grid-column:1/-1}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:4px;font-size:17px}
+input,select,textarea{font:16px var(--hand);color:var(--ink);background:var(--bg);border:2px solid rgba(99,74,82,.3);border-radius:4px 8px 5px 9px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+#out{grid-column:1/-1;display:none;background:var(--lienzo);padding:14px;border-left:0;white-space:pre-wrap;font-size:16px}
+#out.on{display:block}
+.links{display:flex;flex-wrap:wrap;gap:12px;grid-column:1/-1}
+.contact-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-size:18px}
+.contact-list b{font-family:var(--serif)}
+
+/* nosotras */
+.nos .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
+@media(max-width:820px){.nos .grid{grid-template-columns:minmax(0,1fr)}}
+.polaroid{background:#fffaf2;padding:16px 16px 54px;box-shadow:4px 6px 0 rgba(99,74,82,.15);transform:rotate(-2.5deg);position:relative;max-width:420px;justify-self:center;width:100%}
+.polaroid svg{width:100%;height:auto;display:block}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--script);font-size:28px;color:var(--ciruela)}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:color-mix(in srgb,var(--salvia) 85%,transparent);transform:rotate(3deg)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:520px){.pillars{grid-template-columns:minmax(0,1fr)}}
+.pillars div{background:var(--c);padding:14px 16px;border-radius:4px 12px 6px 10px;transform:rotate(var(--r))}
+.pillars b{display:block;font-family:var(--serif);font-size:21px}
+.pillars span{font-size:16px}
+.letter{font-family:var(--script);font-size:clamp(26px,3.4vw,32px);line-height:1.15;color:var(--terra);margin:18px 0}
+/* faq */
+.faq{background:var(--lienzo)}
+.faq .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px 22px;margin-top:28px;align-items:start}
+details{background:#fffaf2;box-shadow:3px 4px 0 rgba(99,74,82,.12);padding:0 18px}
+summary{cursor:pointer;list-style:none;padding:16px 30px 16px 0;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.25;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:10px;font:700 28px var(--hand);color:var(--terra)}
+details[open] summary::after{content:"–"}
+summary:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+details p{font-size:17px;margin:0 0 16px}
+footer{background:var(--ciruela);color:#fff8ef;padding:36px 0 28px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer p{margin:0}
+footer .script{color:var(--durazno)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="felt" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="11" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="4" seed="3" result="fib"/>
+      <feDiffuseLighting in="fib" surfaceScale="1.6" lighting-color="#fff" result="lit"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+      <feComposite in="lit" in2="d" operator="in" result="litc"/>
+      <feBlend in="d" in2="litc" mode="multiply" result="tex"/>
+      <feComponentTransfer in="tex" result="b"><feFuncR type="linear" slope="1.18"/><feFuncG type="linear" slope="1.18"/><feFuncB type="linear" slope="1.18"/></feComponentTransfer>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4" result="sh"/>
+      <feFlood flood-color="#634a52" flood-opacity=".28"/><feComposite in2="sh" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="b"/></feMerge>
+    </filter>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+    <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in" result="c"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" result="w"/>
+      <feDisplacementMap in="c" in2="w" scale="4"/>
+    </filter>
+    <symbol id="sun" viewBox="0 0 100 100">
+      <g stroke="#d4683a" stroke-width="6" stroke-linecap="round">
+        <path d="M50 6v14M50 80v14M6 50h14M80 50h14M19 19l10 10M71 71l10 10M81 19 71 29M29 71 19 81"/>
+      </g>
+      <circle cx="50" cy="50" r="24" fill="#f0b13e"/>
+      <path d="M40 46v2M60 46v2" stroke="#634a52" stroke-width="4" stroke-linecap="round"/>
+      <path d="M41 56q9 8 18 0" fill="none" stroke="#634a52" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#sun"/></svg>Rayitos de Arte</a>
+    <nav aria-label="Secciones">
+      <a href="#teens">Cumples teens</a>
+      <a href="#infancias">Infancias</a>
+      <a href="#talleres">Talleres</a>
+      <a href="#nosotras">Nosotras</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#paquetes">Paquetes</a>
+    </nav>
+    <a class="btn" href="#contacto">Consultar fecha</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap grid">
+    <div>
+      <h1 class="cut" aria-label="Juntarse a crear también es festejar">
+        <span style="--r:-2deg">Juntarse</span><span class="i" style="--r:1.5deg">a</span><span class="d" style="--r:-1deg">crear</span>
+        <span class="s" style="--r:2deg">también</span><span class="i" style="--r:-1.5deg">es</span>
+        <span class="big" style="--r:1deg">festejar</span>
+      </h1>
+      <p>Cumpleaños, pijamadas creativas y talleres de arte a medida para adolescentes e infancias en Córdoba. Llevamos los materiales, armamos la mesa y acompañamos al grupo. Cada quien se lleva algo hecho por sí.</p>
+      <div class="ctas">
+        <a class="btn" href="#contacto">Contanos tu idea</a>
+        <a class="btn alt" href="#teens">Ver experiencias teens</a>
+      </div>
+    </div>
+    <div class="felt" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+        <g filter="url(#felt)">
+          <path d="M-10 40 Q120 10 250 38 T510 30 V110 Q380 130 250 104 T-10 116Z" fill="#f4a993"/>
+          <path d="M-10 108 Q140 86 260 118 T510 100 V190 Q360 210 240 180 T-10 196Z" fill="#fdc28a"/>
+          <path d="M-10 188 Q110 168 250 196 T510 178 V262 Q400 284 260 258 T-10 272Z" fill="#d4683a"/>
+          <path d="M-10 264 Q130 240 270 270 T510 254 V342 Q380 360 250 334 T-10 352Z" fill="#c4d2a4"/>
+          <path d="M-10 344 Q120 324 250 350 T510 334 V420 Q360 444 240 414 T-10 430Z" fill="#f0b13e"/>
+          <path d="M-10 424 Q140 404 260 430 T510 414 V510 H-10Z" fill="#f4a993"/>
+        </g>
+        <!-- jar with brushes -->
+        <g transform="translate(300 120) rotate(4)">
+          <g stroke-linecap="round" stroke-width="7">
+            <path d="M40 120 28 10" stroke="#634a52"/><path d="M62 120 72 0" stroke="#8b8a52"/><path d="M82 120 104 22" stroke="#d4683a"/>
+          </g>
+          <ellipse cx="28" cy="8" rx="7" ry="14" fill="#f4a993"/><ellipse cx="72" cy="-2" rx="7" ry="14" fill="#f0b13e"/><ellipse cx="105" cy="20" rx="7" ry="14" fill="#c4d2a4" transform="rotate(20 105 20)"/>
+          <path d="M14 104h120l-12 130H26Z" fill="#fffaf2" stroke="#634a52" stroke-width="3" filter="url(#rough)"/>
+          <path d="M30 136h88M32 150h84" stroke="#d4683a" stroke-width="5"/>
+        </g>
+        <!-- paper tags -->
+        <g transform="translate(40 300) rotate(-5)" filter="url(#rough)">
+          <rect width="190" height="58" fill="#fffaf2"/>
+          <text x="95" y="40" text-anchor="middle" font-family="Caveat" font-size="34" fill="#634a52">¡Mirá, lo hice yo!</text>
+        </g>
+        <use href="#sun" x="34" y="44" width="120" height="120"/>
+        <g fill="#f0b13e"><path d="M440 420l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/><path d="M260 70l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<svg class="tear" viewBox="0 0 1200 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38V20l40-8 50 10 60-12 45 9 70-10 40 12 60-14 55 11 45-7 70 10 50-12 60 8 45-10 70 12 50-9 60 11 45-12 70 9 40-7 55 12 60-10 40 8 30-4V38Z" fill="#f3efe6"/></svg>
+
+<section class="teens" id="teens" style="margin-top:-2px">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="tag">Rayitos Teens</span>
+        <h2>Tu cumple, tus amigos, tu creación</h2>
+      </div>
+      <p>De 12 a 18 años: propuestas con estética y materiales pensados para adolescentes. Elegís la actividad, armamos todo y el grupo se lleva lo que creó. Sin pantallas de por medio, con mucha charla y fotos lindas.</p>
+    </div>
+    <div class="cards" id="teenCards"></div>
+    <p class="quote">Hay cumples que se olvidan. <b>Este lo vas a tener colgado en tu pieza.</b></p>
+  </div>
+</section>
+
+<section class="kids" id="infancias">
+  <div class="wrap grid">
+    <div class="mosaic" aria-hidden="true" id="mosaic"></div>
+    <div>
+      <span class="tag">Cumples infantiles</span>
+      <h2>Jugar, explorar y ensuciarse creando</h2>
+      <p>Festejos participativos para chicos y chicas, adaptados a la edad, la temática y los colores que elijan. Preparamos materiales seguros, acompañamos los tiempos de cada participante y valoramos el proceso, no la obra perfecta.</p>
+      <ul class="chips" id="kidChips"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="talleres" id="talleres">
+  <div class="wrap grid">
+    <div>
+      <span class="tag">Donde empezó todo</span>
+      <h2>Talleres de arte</h2>
+      <p>Encuentros semanales de una hora y media para chicos y chicas de 4 a 11 años, con materiales incluidos y grupos reducidos. Pintura, arcilla, collage, reciclado y estampado en tela.</p>
+      <p>También llevamos talleres a jardines, escuelas, clubes y centros vecinales. Un espacio para imaginar, jugar y crear.</p>
+    </div>
+    <div class="moments" id="moments"></div>
+  </div>
+</section>
+
+<section class="nos" id="nosotras">
+  <div class="wrap grid">
+    <figure class="polaroid" aria-hidden="true">
+      <svg viewBox="0 0 300 260"><g filter="url(#crayon)">
+        <rect width="300" height="260" fill="#fdc28a"/>
+        <rect y="170" width="300" height="90" fill="#d4683a"/>
+        <use href="#sun" x="200" y="18" width="78" height="78"/>
+        <rect x="40" y="150" width="70" height="40" fill="#c4d2a4" transform="rotate(-6 75 170)"/>
+        <rect x="150" y="146" width="86" height="44" fill="#fffaf2" transform="rotate(4 193 168)"/>
+        <circle cx="64" cy="200" r="18" fill="#f0b13e"/><circle cx="236" cy="206" r="14" fill="#f4a993"/>
+        <path d="M120 196q20-30 46-8" stroke="#634a52" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M110 212q24-20 60 4" stroke="#634a52" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <ellipse cx="118" cy="212" rx="12" ry="9" fill="#f4a993"/><ellipse cx="170" cy="190" rx="12" ry="9" fill="#f4a993"/>
+        <path d="M86 230l20-14M200 232l-18-16" stroke="#634a52" stroke-width="5" stroke-linecap="round"/>
+      </g></svg>
+      <figcaption>Manos a la obra</figcaption>
+    </figure>
+    <div>
+      <span class="tag">Detrás de Rayitos</span>
+      <h2>Lo nuestro es cuidar</h2>
+      <p>Rayitos de Arte nació en Córdoba de la mano de Kiara, auxiliar de maestra jardinera, que pasó años acompañando infancias como niñera. De ahí viene lo que hacemos: escuchar, preparar todo con tiempo, respetar el ritmo de cada quien y dejar que se equivoquen, prueben y cambien de idea.</p>
+      <p class="letter">“Cuidamos ese tiempo: el que hace falta para probar, cambiar de idea y levantar la mirada con un ¡Mirá, lo hice yo!”</p>
+      <div class="pillars">
+        <div style="--c:#f4a993;--r:-1deg"><b>Arte</b><span>Técnicas, materiales y lenguajes para explorar.</span></div>
+        <div style="--c:#c4d2a4;--r:1deg"><b>Juego</b><span>Aprender desde el disfrute y la curiosidad.</span></div>
+        <div style="--c:#f0b13e;--r:-.5deg"><b>Encuentro</b><span>Compartir, acompañar y crear vínculos.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <div class="wrap">
+    <span class="tag">Cómo funciona</span>
+    <h2>De tu idea a la mesa llena de materiales</h2>
+    <ol class="steps" id="steps"></ol>
+    <div class="voice">
+      <p>Vos imaginás el festejo. Nosotras empezamos por escucharte.</p>
+      <a class="btn alt" href="#contacto">Escribinos</a>
+    </div>
+  </div>
+</section>
+
+<section class="paquetes" id="paquetes">
+  <div class="wrap">
+    <span class="tag">Paquetes</span>
+    <h2>Tres formas de festejar</h2>
+    <p>Son un punto de partida. Si tenés otra idea, la charlamos y vemos cómo hacerla realidad según edades, gustos y presupuesto.</p>
+    <div class="packs" id="packs"></div>
+    <p class="extras"><b>A sumar:</b> más participantes, actividad extra, más tiempo, souvenirs, piñata, invitaciones digitales, materiales personalizados y ambientación especial.</p>
+    <p class="note">Los valores se arman a medida. Pedí tu presupuesto contándonos la fecha y la cantidad de invitados.</p>
+  </div>
+</section>
+
+<section class="insti" id="instituciones">
+  <div class="wrap grid">
+    <div>
+      <span class="tag" style="color:var(--ink)">Para instituciones y eventos</span>
+      <h2>Una estación creativa en tu evento</h2>
+      <p>Llevamos un taller guiado o un espacio de arte libre a escuelas, clubes, centros vecinales, ferias, festivales, casamientos, comuniones y jornadas familiares.</p>
+      <a class="btn" href="#contacto">Pedir propuesta</a>
+    </div>
+    <ul>
+      <li>Jardines y escuelas</li>
+      <li>Centros vecinales y espacios culturales</li>
+      <li>Fiestas familiares, casamientos y comuniones</li>
+      <li>Egresaditos y cierres de año</li>
+      <li>Ferias, festivales y jornadas de empresa</li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq" id="preguntas">
+  <div class="wrap">
+    <span class="tag">Preguntas frecuentes</span>
+    <h2>Lo que más nos preguntan</h2>
+    <div class="list" id="faqList"></div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap grid">
+    <div>
+      <span class="tag">Contacto</span>
+      <h2>¿Se acerca un cumple?</h2>
+      <p>Contanos la fecha, las edades y la idea que tenés en mente. Completá el formulario y te armamos el mensaje para mandarlo por WhatsApp o Instagram.</p>
+      <ul class="contact-list">
+        <li><b>Instagram:</b> <a href="https://www.instagram.com/_rayitosdearte_/">@_rayitosdearte_</a></li>
+        <li><b>WhatsApp:</b> <a href="https://wa.me/5493512127851">+54 351 212-7851</a></li>
+        <li><b>Dónde:</b> Córdoba, Argentina</li>
+      </ul>
+    </div>
+    <form id="f" novalidate>
+      <label>Tu nombre<input id="nombre" name="nombre" autocomplete="name"></label>
+      <label>Fecha del festejo<input id="fecha" name="fecha" type="date"></label>
+      <label>¿Qué festejan?
+        <select id="tipo" name="tipo">
+          <option>Cumple adolescente</option><option>Cumple infantil</option><option>Pijamada creativa</option><option>Taller</option><option>Evento o institución</option>
+        </select>
+      </label>
+      <label>Edades<input id="edades" name="edades" placeholder="Ej.: cumple 15"></label>
+      <label>Cantidad aproximada<input id="cant" name="cant" inputmode="numeric" placeholder="Ej.: 12 invitados"></label>
+      <label>Actividad que les tienta
+        <select id="act" name="act">
+          <option>Todavía no sé</option><option>Vision boards</option><option>Lámparas chinas</option><option>Pintura de cerámica</option><option>Personalizar prendas</option><option>Bijouterie</option><option>Pintura sobre bastidor</option><option>Arcilla</option><option>Estampado de remeras</option>
+        </select>
+      </label>
+      <label class="full">La idea que tenés en mente<textarea id="idea" name="idea" placeholder="Temática, colores, lo que le gusta hacer..."></textarea></label>
+      <div class="links"><button class="btn" type="submit">Armar mi mensaje</button></div>
+      <div id="out" aria-live="polite"></div>
+      <div class="links" id="sendLinks" hidden>
+        <a class="btn" id="wa" href="https://wa.me/5493512127851">Enviar por WhatsApp</a>
+        <button class="btn alt" type="button" id="copy">Copiar mensaje</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="script">Que de cada celebración se lleven algo hecho con sus propias manos.</p>
+    <p>Rayitos de Arte · Córdoba · <a href="https://www.instagram.com/_rayitosdearte_/">@_rayitosdearte_</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const teens=[
+ {t:"Vision boards",d:"Collage de deseos con revistas, recortes y frases. Para soñar en grupo lo que viene.",r:-1.5,a:`<rect width="200" height="130" fill="#f3efe6"/><rect x="14" y="14" width="70" height="52" fill="#f4a993" transform="rotate(-6 49 40)"/><rect x="92" y="18" width="92" height="40" fill="#c4d2a4" transform="rotate(4 138 38)"/><rect x="24" y="74" width="60" height="44" fill="#f0b13e" transform="rotate(3 54 96)"/><rect x="96" y="66" width="86" height="52" fill="#fffaf2" transform="rotate(-3 139 92)"/><text x="139" y="99" text-anchor="middle" font-family="Caveat" font-size="22" fill="#634a52">mi año</text><circle cx="52" cy="38" r="11" fill="#d4683a"/>`},
+ {t:"Lámparas chinas",d:"Farolitos de papel pintados a mano. Una vez prendidas, la pieza queda hecha un cuento.",r:1.2,a:`<rect width="200" height="130" fill="#fdc28a"/><path d="M0 18 Q100 40 200 18" stroke="#634a52" stroke-width="2" fill="none"/>${[40,100,160].map((x,i)=>`<line x1="${x}" y1="${26+(i==1?8:0)}" x2="${x}" y2="${38+(i==1?8:0)}" stroke="#634a52" stroke-width="2"/><ellipse cx="${x}" cy="${68+(i==1?8:0)}" rx="26" ry="32" fill="${['#f4a993','#d4683a','#f0b13e'][i]}"/><path d="M${x-26} ${68+(i==1?8:0)}h52M${x-22} ${54+(i==1?8:0)}h44M${x-22} ${82+(i==1?8:0)}h44" stroke="#fffaf2" stroke-width="2" opacity=".7"/>`).join('')}`},
+ {t:"Pintura de cerámica",d:"Tazas, platitos o macetas para pintar y llevarse. El regalo de cumple se lo hacen ellos.",r:-.6,a:`<rect width="200" height="130" fill="#c4d2a4"/><path d="M58 40h70v54q0 18-18 18H76q-18 0-18-18Z" fill="#fffaf2"/><path d="M128 54q24 0 24 18t-24 18" stroke="#fffaf2" stroke-width="9" fill="none"/><circle cx="78" cy="66" r="7" fill="#d4683a"/><circle cx="100" cy="80" r="7" fill="#f0b13e"/><circle cx="110" cy="58" r="5" fill="#f4a993"/><path d="M62 98h62" stroke="#634a52" stroke-width="3" stroke-dasharray="6 5"/>`},
+ {t:"Prendas y bijou",d:"Remeras, bolsas, gorras, pulseras y aros personalizados con el estilo de cada quien.",r:1.6,a:`<rect width="200" height="130" fill="#f4a993"/><path d="M60 26l22-8q18 12 36 0l22 8 16 26-18 8v54H62V60l-18-8Z" fill="#fffaf2"/><path d="M84 66q16-14 32 0t-16 26q-32-12-16-26Z" fill="#d4683a"/><g fill="#f0b13e">${[0,1,2,3,4,5].map(i=>`<circle cx="${20+i*9}" cy="${96+Math.sin(i)*6}" r="4"/>`).join('')}</g>`},
+ {t:"Pijamadas creativas",d:"Merienda de arte, velas pintadas, espejos decorados y álbumes. Todo en una noche.",r:-1.2,a:`<rect width="200" height="130" fill="#634a52"/><circle cx="160" cy="34" r="16" fill="#fdc28a"/><circle cx="168" cy="28" r="14" fill="#634a52"/><g fill="#f0b13e">${[[30,24],[62,44],[110,20],[134,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5"/>`).join('')}</g><rect x="40" y="70" width="20" height="44" fill="#fffaf2"/><path d="M50 70q-8-12 0-20q8 8 0 20" fill="#f0b13e"/><rect x="74" y="80" width="20" height="34" fill="#f4a993"/><path d="M84 80q-7-10 0-17q7 7 0 17" fill="#f0b13e"/><ellipse cx="142" cy="96" rx="30" ry="18" fill="#c4d2a4"/><ellipse cx="142" cy="96" rx="22" ry="12" fill="#fffaf2" opacity=".6"/>`},
+ {t:"Tu idea",d:"¿Se te ocurre otra cosa? Contanos y vemos cómo hacerla realidad.",r:.8,a:`<rect width="200" height="130" fill="#fffaf2"/><text x="100" y="76" text-anchor="middle" font-family="Caveat" font-size="46" fill="#d4683a">¿y si...?</text><path d="M40 92q60 14 120 0" stroke="#f0b13e" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+];
+document.getElementById('teenCards').innerHTML=teens.map(c=>`<article class="card" style="--r:${c.r}deg"><svg viewBox="0 0 200 130" aria-hidden="true"><g filter="url(#crayon)">${c.a}</g></svg><h3>${c.t}</h3><p>${c.d}</p></article>`).join('');
+
+const tiles=[
+ ["#c4d2a4",`<circle cx="30" cy="34" r="12" fill="#634a52"/><path d="M50 20v40" stroke="#634a52" stroke-width="4"/><circle cx="50" cy="20" r="8" fill="#f4a993"/>`],
+ ["#fdc28a",`<path d="M20 60 60 18" stroke="#634a52" stroke-width="6" stroke-linecap="round"/><path d="M28 50q14-6 20 8q-16 10-20-8Z" fill="#a1426b"/>`],
+ ["#f3efe6",`<rect x="10" y="40" width="60" height="26" fill="#7a4a36"/><path d="M40 40V22M40 22l-12 10M40 22l12 10" stroke="#fffaf2" stroke-width="3"/>`],
+ ["#f4a993",`<ellipse cx="40" cy="48" rx="26" ry="14" fill="#f0b13e"/><path d="M30 20 46 44" stroke="#634a52" stroke-width="5" stroke-linecap="round"/>`],
+ ["#fdc28a",`<ellipse cx="40" cy="48" rx="28" ry="15" fill="#fffaf2"/><ellipse cx="40" cy="46" rx="16" ry="8" fill="#634a52"/>`],
+ ["#c4d2a4",`<path d="M16 58h48v-30q-24 10-48 0Z" fill="#f0b13e"/><path d="M60 30l10 22" stroke="#a1426b" stroke-width="7"/>`],
+ ["#f3efe6",`<path d="M26 22h28l-6 40H32Z" fill="#f0b13e"/><path d="M10 20q30-10 60 0" stroke="#7a4a36" stroke-width="5"/>`],
+ ["#c4d2a4",`<path d="M22 50q18-34 36 0Z" fill="#634a52"/><path d="M14 54h52" stroke="#d4683a" stroke-width="6"/>`],
+ ["#f3efe6",`<circle cx="40" cy="38" r="20" fill="#f4a993"/><path d="M22 38h36M26 28h28M26 48h28" stroke="#fffaf2" stroke-width="2"/><path d="M34 60v8M40 60v8M46 60v8" stroke="#8b8a52" stroke-width="2"/>`]
+];
+const t2=tiles.map(([bg,a])=>`<svg viewBox="0 0 80 76"><g filter="url(#crayon)"><rect width="80" height="76" fill="${bg}"/>${a}</g></svg>`);
+document.getElementById('mosaic').innerHTML=`<p>EN LA MESA, ENTRE PINCELES</p>${t2.slice(0,3).join('')}<p>SE ARMA LO IMPORTANTE</p>${t2.slice(3,6).join('')}<p>LO HECHO A MANO, LO TUYO</p>${t2.slice(6).join('')}`;
+
+const chips=[["Pintura sobre bastidor","#f4a993",-2],["Estampado de remeras","#c4d2a4",1],["Gorras y bolsas de tela","#fdc28a",-1],["Arcilla","#f0b13e",2],["Máscaras","#fffaf2",-1.5],["Objetos intervenidos","#c4d2a4",1.5],["Manualidades temáticas","#f4a993",-.5]];
+document.getElementById('kidChips').innerHTML=chips.map(([t,c,r])=>`<li style="--c:${c};--r:${r}deg">${t}</li>`).join('');
+
+const moments=[
+ ["Bienvenida y cuento","Arrancamos con una lectura que dispara la idea del día.",`<rect x="10" y="18" width="44" height="32" rx="2" fill="#f4a993"/><path d="M32 18v32" stroke="#634a52" stroke-width="3"/>`],
+ ["Manos a la obra","Probamos técnicas, soportes y materiales distintos.",`<path d="M14 52 46 14" stroke="#634a52" stroke-width="6" stroke-linecap="round"/><path d="M14 52q-6 6 2 8q8 0 6-8" fill="#d4683a"/>`],
+ ["Merienda y cierre","Compartimos la merienda y charlamos sobre lo que hicimos.",`<path d="M14 26h30v18q0 10-10 10h-10q-10 0-10-10Z" fill="#f0b13e"/><path d="M44 30q10 0 10 8t-10 8" stroke="#f0b13e" stroke-width="5" fill="none"/>`]
+];
+document.getElementById('moments').innerHTML=moments.map(([t,d,a])=>`<div class="moment"><svg viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#crayon)">${a}</g></svg><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+
+const steps=[
+ ["Te escuchamos","Fecha, edades, cantidad de invitados, gustos y la idea que imaginás.","#f4a993",-1],
+ ["Ideas para tu grupo","Te proponemos actividades adaptadas a la temática y los colores.","#fdc28a",1],
+ ["Reservamos la fecha","Confirmamos propuesta, presupuesto y disponibilidad.","#c4d2a4",-.5],
+ ["Preparamos todo","Materiales, mesa, insumos y organización del espacio.","#f0b13e",1.2],
+ ["Manos a la obra","Acompañamos al grupo respetando el ritmo de cada quien.","#f4a993",-1.2],
+ ["Cierre especial","Cada participante se lleva su creación y dejamos todo ordenado.","#c4d2a4",.6]
+];
+document.getElementById('steps').innerHTML=steps.map(([b,s,c,r])=>`<li style="--c:${c};--r:${r}deg"><b>${b}</b><span>${s}</span></li>`).join('');
+
+const packs=[
+ {n:"Rayito",dur:"1 hora · 1 actividad",c:"#fdc28a",i:["Materiales y coordinación","Una creación para llevar","Personalización básica"],o:["Ambientación creativa opcional","Souvenirs opcionales"]},
+ {n:"Destello",dur:"1 h 30 · 2 actividades",c:"#f4a993",i:["Materiales y coordinación","Creaciones para llevar","Personalización completa","Ambientación creativa"],o:["Souvenirs opcionales"]},
+ {n:"Universo",dur:"2 horas · 2 o 3 actividades",c:"#d4683a",i:["Materiales y coordinación","Creaciones para llevar","Personalización completa","Ambientación creativa","Souvenirs incluidos"],o:[]}
+];
+document.getElementById('packs').innerHTML=packs.map(p=>`<article class="pack" style="--c:${p.c}"><h3>${p.n}</h3><div class="dur">${p.dur}</div><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}${p.o.map(x=>`<li class="opt">${x}</li>`).join('')}</ul></article>`).join('');
+
+const faqs=[
+ ["¿Para qué edades son?","Tenemos propuestas para infancias desde los 4 años y una línea especial para adolescentes de 12 a 18 años. Adaptamos materiales y actividades a cada edad."],
+ ["¿Dónde se hace el festejo?","En tu casa, en el salón que elijas o en el espacio que tengan. Trabajamos en Córdoba; contanos la zona y lo coordinamos."],
+ ["¿Cuántas personas pueden participar?","Depende de la actividad y del espacio. Contanos cuántos invitados calculás y te armamos una propuesta a medida."],
+ ["¿Con cuánto tiempo tengo que reservar?","Cuanto antes, mejor, sobre todo en fechas de mucha demanda. Escribinos apenas tengas la fecha y confirmamos disponibilidad."],
+ ["¿Los materiales están incluidos?","Sí. Llevamos todo lo necesario para la actividad y preparamos la mesa. Cada participante se lleva su creación."],
+ ["¿Puedo pedir una actividad que no está en la web?","¡Claro! Las opciones son orientativas. Si tenés otra idea, la charlamos y vemos cómo hacerla realidad."],
+ ["¿Hacen talleres para escuelas o eventos?","Sí. Llevamos talleres guiados o estaciones creativas a escuelas, centros vecinales, ferias, fiestas familiares y jornadas de empresa."],
+ ["¿Cómo consulto el precio?","Cada propuesta se arma a medida. Completá el formulario con la fecha, las edades y la cantidad de invitados y te pasamos el presupuesto."]
+];
+document.getElementById('faqList').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const f=document.getElementById('f'),out=document.getElementById('out'),links=document.getElementById('sendLinks'),wa=document.getElementById('wa');
+const v=id=>document.getElementById(id).value.trim();
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  let fecha=v('fecha');
+  if(fecha){const [y,m,d]=fecha.split('-');fecha=`${d}/${m}/${y}`}
+  const lines=[`¡Hola, Rayitos! Soy ${v('nombre')||'...'}.`,`Quiero consultar por: ${v('tipo')}.`];
+  if(fecha)lines.push(`Fecha: ${fecha}.`);
+  if(v('edades'))lines.push(`Edades: ${v('edades')}.`);
+  if(v('cant'))lines.push(`Cantidad: ${v('cant')}.`);
+  if(v('act')!=='Todavía no sé')lines.push(`Nos tienta: ${v('act')}.`);
+  if(v('idea'))lines.push(`La idea: ${v('idea')}`);
+  const msg=lines.join('\n');
+  out.textContent=msg;out.classList.add('on');links.hidden=false;
+  wa.href='https://wa.me/5493512127851?text='+encodeURIComponent(msg);
+});
+document.getElementById('copy').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(out.textContent);e.target.textContent='¡Copiado!'}catch{e.target.textContent='Seleccioná el texto y copialo'}
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
